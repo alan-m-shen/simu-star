@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimuStar - Practice Tool</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body data-theme="dark"> <!-- Default to dark, JS will update -->
+    <div id="app-container">
+        <!-- View: Workspace Selection -->
+        <div id="workspace-view" class="view active">
+            <div class="view-header">
+                <h1>SimuStar</h1>
+                <button id="settings-btn" class="btn btn--icon" title="Settings">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.44,0.17-0.48,0.41L9.2,5.7c-0.59,0.24-1.12,0.56-1.62,0.94L5.19,5.68c-0.22-0.08-0.47,0-0.59,0.22L2.68,9.22 c-0.11,0.2-0.06,0.47,0.12,0.61l2.03,1.58C4.78,11.66,4.76,11.97,4.76,12.3c0,0.32,0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.04,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.48-0.41l0.36-2.54c0.59-0.24,1.12-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.11-0.2,0.06-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>
+                </button>
+            </div>
+            <div id="workspace-card-container"></div>
+        </div>
+
+        <!-- View: Practice -->
+        <div id="practice-view" class="view">
+            <div class="practice-header">
+                <button id="exit-practice-btn" class="btn btn--icon" title="Exit Practice">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+            </div>
+            <div id="question-display-wrapper">
+                <div id="question-display"></div>
+            </div>
+            <div class="control-group practice-controls">
+                <button id="prev-btn" class="btn btn--icon" title="Previous">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                </button>
+                <button id="flag-btn" class="btn btn--icon" title="Flag"></button>
+                <button id="next-btn" class="btn btn--icon" title="Next">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- View: Editor -->
+        <div id="editor-view" class="view">
+            <div class="view-header">
+                <button id="editor-back-btn" class="btn btn--icon" title="Back">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+                <h2>Editing: <span id="editor-workspace-name"></span></h2>
+                <button id="export-workspace-btn" class="btn btn--primary">Export</button>
+            </div>
+            <textarea id="questions-input" placeholder="Enter one question or prompt per line..."></textarea>
+            <div class="control-group">
+                <button id="save-questions-btn" class="btn btn--primary">Save Questions</button>
+            </div>
+        </div>
+
+        <!-- View: Details -->
+        <div id="details-view" class="view">
+            <div class="view-header">
+                 <button id="details-back-btn" class="btn btn--icon" title="Back">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+                <h2>Details: <span id="details-workspace-name"></span></h2>
+            </div>
+            <div class="tab-container">
+                <button id="details-tab-flagged" class="btn">Flagged</button>
+                <button id="details-tab-all" class="btn">All Questions</button>
+            </div>
+            <div id="details-list-container"></div>
+            <div id="details-pagination-container" class="pagination-controls">
+                <button id="details-prev-page-btn" class="btn btn--icon" title="Previous Page">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                </button>
+                <span id="details-page-info"></span>
+                <button id="details-next-page-btn" class="btn btn--icon" title="Next Page">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- View: Settings -->
+        <div id="settings-view" class="view">
+            <div class="view-header">
+                <button id="settings-back-btn" class="btn btn--icon" title="Back">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+                <h2>Settings</h2>
+            </div>
+            <div class="settings-content">
+                <h3>Workspaces</h3>
+                <div class="control-group vertical">
+                    <button id="create-workspace-btn" class="btn btn--primary">Create New Workspace</button>
+                    <button id="import-workspace-btn" class="btn btn--primary">Import Workspace</button>
+                    <button id="export-all-btn" class="btn btn--primary">Export All Workspaces</button>
+                </div>
+                <h3>Theme</h3>
+                <div id="theme-selector" class="control-group vertical">
+                    <label><input type="radio" name="theme" value="system" checked> Follow System</label>
+                    <label><input type="radio" name="theme" value="dark"> Dark</label>
+                    <label><input type="radio" name="theme" value="light"> Light</label>
+                </div>
+                <h3>Accent Color</h3>
+                <div id="accent-color-selector" class="control-group"></div>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="import-workspace-input" accept=".json" class="hidden">
+
+    <!-- Modal for prompts and alerts -->
+    <div id="modal-overlay" class="hidden">
+        <div id="modal-box">
+            <p id="modal-message"></p>
+            <input type="text" id="modal-input" class="hidden">
+            <div class="modal-actions">
+                <button id="modal-cancel-btn" class="btn">Cancel</button>
+                <button id="modal-confirm-btn" class="btn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

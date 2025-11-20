@@ -1,0 +1,17 @@
+{
+  "name": "simu-star",
+  "version": "1.0.0",
+  "description": "Simu-Star Desktop App",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "web": "python3 -m http.server 8080 -d src",
+    "build:electron": "electron-packager . Simu-Star --platform=darwin --arch=x64 --overwrite --ignore=^/ios --ignore=^/android"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^39.2.3",
+    "electron-packager": "^17.1.2"
+  }
+}
